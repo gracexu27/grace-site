@@ -1,0 +1,21 @@
+---
+import Section from './Section.astro';
+import { community } from '../data/site';
+---
+
+<Section
+  id="community"
+  title="Community"
+  subtitle="Different tomatoes, one vine."
+  layout="split"
+  tomato={{ base: '#E0533A', deep: '#C2381F', rx: 30, ry: 30, filter: 'wc2' }}
+>
+  <ul class="m-0 list-none p-0">
+    {community.map((org) => (
+      <li class="border-line flex flex-wrap justify-between gap-2 border-b py-5">
+        <span class="font-display text-[22px]">{org.name}</span>
+        <span class="text-muted text-[15px]">{org.role}</span>
+      </li>
+    ))}
+  </ul>
+</Section>

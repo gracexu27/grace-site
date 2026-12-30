@@ -1,0 +1,37 @@
+---
+/*
+  Section
+  -------
+  The shared wrapper for every section: dashed divider on top, a heading with
+  its own little tomato, an optional subtitle, then whatever you put inside.
+
+  layout="stack": heading on top, content below (Experience, Portfolio...)
+  layout="split": heading on the left, content on the right (About, Community...)
+*/
+import Tomato from './Tomato.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  subtitle?: string;
+  layout?: 'stack' | 'split';
+  tomato?: { base: string; deep: string; rx?: number; ry?: number; filter?: 'wc1' | 'wc2' | 'wc3'; stripes?: boolean };
+}
+
+const { id, title, subtitle, layout = 'stack', tomato } = Astro.props;
+---
+
+<section id={id} class="mx-auto max-w-[1120px] scroll-mt-6 border-t border-dashed border-dash px-8 py-18">
+  <div class={layout === 'split' ? 'flex flex-col gap-10 md:flex-row md:gap-12' : ''}>
+    <div class={layout === 'split' ? 'md:w-[260px] md:shrink-0' : ''}>
+      <h2 class="font-display flex items-center gap-3.5 text-4xl font-semibold md:text-[40px]">
+        {tomato && <Tomato {...tomato} size={44} />}
+        {title}
+      </h2>
+      {subtitle && <p class="text-muted mt-3">{subtitle}</p>}
+    </div>
+    <div class={layout === 'split' ? 'min-w-0 flex-1' : 'mt-8'}>
+      <slot />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,24 @@
+---
+/*
+  Gallery
+  -------
+  Until a photo has a `src` in src/data/site.ts, a tinted placeholder shows instead.
+  Later this could be its own page (src/pages/gallery.astro) with many more photos.
+*/
+import Section from './Section.astro';
+import { gallery } from '../data/site';
+---
+
+<Section id="gallery" title="Gallery" subtitle="Some of my favorite things: places, people, perspectives.">
+  <div class="grid gap-5 md:grid-cols-3">
+    {gallery.map((g) =>
+      g.src ? (
+        <img src={g.src} alt={g.alt} class="aspect-[4/3] w-full rounded-[14px] object-cover" loading="lazy" />
+      ) : (
+        <div class="text-muted flex aspect-[4/3] items-center justify-center rounded-[14px]" style={`background: ${g.tint}`}>
+          {g.label}
+        </div>
+      )
+    )}
+  </div>
+</Section>

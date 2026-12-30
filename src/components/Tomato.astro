@@ -1,0 +1,61 @@
+---
+/*
+  Tomato
+  ------
+  One watercolor tomato. Every tomato on the site is this component with
+  different props, which is how they all end up a little different.
+
+  Usage:
+    <Tomato base="#D8442E" deep="#A92C1C" size={96} />
+    <Tomato base="#D23C2A" deep="#9E2717" rx={28} ry={40} filter="wc3" />  // a roma
+
+  The drawing (in a 100 x 100 box):
+    - a big pale ellipse   = the first wash of color
+    - a smaller dark one   = pigment pooling where it's deepest
+    - a tiny white ellipse = the shiny highlight (paper showing through)
+    - a star-shaped path   = the green stem (calyx)
+  Then the whole thing goes through a watercolor filter (see WatercolorFilters.astro).
+*/
+
+interface Props {
+  base: string;          // main color
+  deep: string;          // darker pooled color
+  size?: number;         // width and height in px
+  rx?: number;           // horizontal radius (out of 50). Wider = squatter tomato
+  ry?: number;           // vertical radius (out of 50). Taller = roma
+  filter?: 'wc1' | 'wc2' | 'wc3';
+  stripes?: boolean;     // pale stripes, for a green zebra
+  class?: string;
+}
+
+const {
+  base,
+  deep,
+  size = 96,
+  rx = 38,
+  ry = 34,
+  filter = 'wc1',
+  stripes = false,
+  class: className,
+} = Astro.props;
+
+// The dark "pool" is about 70% the size of the main wash.
+const rx2 = Math.round(rx * 0.7);
+const ry2 = Math.round(ry * 0.66);
+---
+
+<svg viewBox="0 0 100 100" width={size} height={size} class={className} aria-hidden="true">
+  <g filter={`url(#${filter})`}>
+    <ellipse cx="50" cy="56" rx={rx} ry={ry} fill={base} opacity="0.62" />
+    <ellipse cx="45" cy="61" rx={rx2} ry={ry2} fill={deep} opacity="0.5" />
+    {stripes && (
+      <path d="M30 50 Q50 40 70 52 M34 62 Q50 54 66 64" stroke="#E7E3A0" stroke-width="3" fill="none" />
+    )}
+    <ellipse cx="37" cy="47" rx="8" ry="5" fill="#FFFDF7" opacity="0.55" />
+    <path
+      d="M50 26 L57 15 L55 28 L69 24 L58 34 L68 42 L53 37 L49 47 L46 37 L32 41 L42 33 L31 25 L45 28 Z"
+      fill="#4F6B3A"
+      opacity="0.9"
+    />
+  </g>
+</svg>

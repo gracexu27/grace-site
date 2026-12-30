@@ -1,0 +1,41 @@
+---
+import Section from './Section.astro';
+import Tomato from './Tomato.astro';
+import { projects } from '../data/site';
+---
+
+<Section
+  id="portfolio"
+  title="Portfolio"
+  subtitle="Every project gets its own tomato."
+  tomato={{ base: '#8FA84A', deep: '#5F7D2E', filter: 'wc3', stripes: true }}
+>
+  <div class="grid gap-5 md:grid-cols-3">
+    {projects.map((p) => (
+      <a
+        href={p.href}
+        class="project bg-card border-line text-ink flex flex-col gap-2.5 rounded-[18px] border p-7 no-underline transition-shadow hover:shadow-lg"
+      >
+        <Tomato base={p.tomato.base} deep={p.tomato.deep} filter={p.tomato.filter} size={96} class="project-tomato" />
+        <h3 class="font-display text-2xl font-semibold">{p.title}</h3>
+        <p class="text-base">{p.pitch}</p>
+        <p class="text-muted text-sm">{p.stack}</p>
+      </a>
+    ))}
+  </div>
+</Section>
+
+<style>
+  /* The tomato does a little wobble when you hover a project card. */
+  .project:hover :global(.project-tomato) {
+    animation: wobble 0.6s ease-in-out;
+  }
+  @keyframes wobble {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-8deg); }
+    75% { transform: rotate(6deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .project:hover :global(.project-tomato) { animation: none; }
+  }
+</style>

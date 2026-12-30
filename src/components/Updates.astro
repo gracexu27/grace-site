@@ -1,0 +1,15 @@
+---
+import Section from './Section.astro';
+import { updates } from '../data/site';
+---
+
+<Section id="updates" title="Updates" layout="split">
+  <ul class="m-0 flex list-none flex-col gap-3 p-0">
+    {updates.map((u) => (
+      <li class="flex gap-6">
+        <span class="text-leaf font-semibold whitespace-nowrap">{u.date}</span>
+        <span>{u.text}</span>
+      </li>
+    ))}
+  </ul>
+</Section>

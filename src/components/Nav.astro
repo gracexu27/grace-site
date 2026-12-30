@@ -1,0 +1,19 @@
+---
+import Tomato from './Tomato.astro';
+
+const sections = ['About', 'Experience', 'Portfolio', 'Community', 'Personal', 'Gallery'];
+---
+
+<nav class="mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-4 px-8 py-7">
+  <a href="#top" class="font-display text-ink flex items-center gap-2.5 text-2xl font-semibold no-underline">
+    <Tomato base="#E0533A" deep="#B8301E" size={34} />
+    Grace Xu
+  </a>
+  <div class="flex flex-wrap gap-6 text-[15px] font-medium">
+    {sections.map((s) => (
+      <a href={`#${s.toLowerCase()}`} class="text-ink hover:text-tomato no-underline">
+        {s}
+      </a>
+    ))}
+  </div>
+</nav>

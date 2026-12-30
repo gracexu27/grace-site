@@ -1,0 +1,43 @@
+---
+/*
+  WatercolorFilters
+  -----------------
+  An invisible <svg> that defines three "watercolor" filters, used by every
+  <Tomato />. It's included once in the Layout so any tomato can use it.
+
+  How a filter works, step by step:
+  1. feTurbulence    makes random cloudy noise (like Perlin noise).
+                     - baseFrequency: smaller = bigger, softer blobs
+                     - numOctaves:    more = more fine detail in the noise
+                     - seed:          change it to get a different random pattern
+  2. feDisplacementMap uses that noise to push the tomato's pixels around,
+                     so clean ellipses get wobbly, hand-painted edges.
+                     - scale: how far pixels get pushed (bigger = wobblier)
+  3. feGaussianBlur  softens everything a little, like wet paint.
+
+  Three filters with different seeds = tomatoes that don't all wobble the same.
+  Try changing the numbers and watch the tomatoes change in the browser!
+*/
+---
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <filter id="wc1" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" seed="2" />
+      <feDisplacementMap in="SourceGraphic" scale="10" xChannelSelector="R" yChannelSelector="G" />
+      <feGaussianBlur stdDeviation="0.7" />
+    </filter>
+
+    <filter id="wc2" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="4" seed="9" />
+      <feDisplacementMap in="SourceGraphic" scale="12" xChannelSelector="G" yChannelSelector="R" />
+      <feGaussianBlur stdDeviation="0.6" />
+    </filter>
+
+    <filter id="wc3" x="-25%" y="-25%" width="150%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="17" />
+      <feDisplacementMap in="SourceGraphic" scale="8" xChannelSelector="R" yChannelSelector="B" />
+      <feGaussianBlur stdDeviation="0.8" />
+    </filter>
+  </defs>
+</svg>

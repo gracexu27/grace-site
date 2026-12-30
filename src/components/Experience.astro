@@ -1,0 +1,17 @@
+---
+import Section from './Section.astro';
+import { experience } from '../data/site';
+---
+
+<Section id="experience" title="Experience" tomato={{ base: '#D8442E', deep: '#A92C1C', rx: 28, ry: 38, filter: 'wc1' }}>
+  <div class="grid gap-5 md:grid-cols-3">
+    {experience.map((lab) => (
+      <article class="bg-card border-line flex flex-col gap-2 rounded-[18px] border p-7">
+        <span class="text-leaf text-[13px] font-semibold tracking-wider uppercase">{lab.dimension}</span>
+        <h3 class="font-display text-2xl leading-tight font-semibold">{lab.name}</h3>
+        <p class="text-muted text-[15px]">{lab.role} · {lab.dates}</p>
+        <p class="text-base">{lab.summary}</p>
+      </article>
+    ))}
+  </div>
+</Section>

@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/*
+  Your design tokens. Tailwind turns each of these into classes:
+  --color-paper  -> bg-paper, text-paper, border-paper ...
+  --font-display -> font-display
+  Change a color here and it updates everywhere on the site.
+*/
+@theme {
+  --color-paper: #FBF6EC;   /* cream "watercolor paper" background */
+  --color-card: #FFFDF7;    /* slightly lighter paper for cards */
+  --color-ink: #2B2118;     /* main text */
+  --color-muted: #6B5B4E;   /* quieter text */
+  --color-line: #E8DCC6;    /* borders */
+  --color-dash: #D9CBB4;    /* dashed section dividers */
+  --color-tomato: #A8371F;  /* accent red (dark enough to read as text) */
+  --color-leaf: #4F6B3A;    /* stem green */
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
