@@ -3,7 +3,7 @@ import Section from './Section.astro';
 import { personal } from '../data/site';
 ---
 
-<Section id="personal" title="Personal" subtitle="A few things I love off the keyboard." tomato={{ base: '#F2C94C', deep: '#E3A52B', filter: 'wc1' }}>
+<Section id="personal" title="Personal" subtitle="Some things I love!" tomato={{ base: '#F2C94C', deep: '#E3A52B', filter: 'wc1' }}>
   <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
     {personal.map((item) => {
       // Split the text around {link} so a few words can be a link.

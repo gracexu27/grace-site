@@ -77,7 +77,7 @@ export const community: { name: string; role: string; href?: string }[] = [
   { name: 'The Be W.I.S.E. Initiative', role: 'Chief Operations Officer', href: 'https://www.thebewiseinitiative.com/' },
   { name: 'Women in Computer Science', role: 'Events Lead' },
   { name: 'Data Science Club', role: 'Head of Finance' },
-  { name: 'Center for Diversity & Inclusion', role: 'Student Engagement Intern' },
+  { name: 'JHU Center for Diversity & Inclusion', role: 'Student Engagement Intern' },
 ];
 
 /*
