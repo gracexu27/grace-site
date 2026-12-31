@@ -94,7 +94,7 @@ export const personal: PersonalItem[] = [
   {
     title: 'Barista',
     detail:
-      'I spent two summers as a barista! I love exploring new recipes and curating niche dishes for friends and family to try.',
+      'I spent two summers as a barista! I love exploring new recipes and curating new dishes for friends and family to try.',
     tint: '#F6E6D3',
   },
   {
