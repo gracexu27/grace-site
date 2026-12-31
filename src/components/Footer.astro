@@ -1,17 +1,8 @@
 ---
-import Tomato from './Tomato.astro';
 import { links } from '../data/site';
 ---
 
-<footer class="border-dash text-muted mx-auto flex max-w-[1120px] flex-wrap items-center justify-between gap-x-10 gap-y-5 border-t border-dashed px-8 pt-12 pb-16 text-[15px]">
-  <!-- A little tomato easter egg -->
-  <p class="m-0 flex max-w-[560px] items-center gap-3">
-    <Tomato base="#E0533A" deep="#B8301E" filter="wc2" size={30} class="shrink-0" />
-    <span>
-      <span class="font-hand text-tomato mr-1">P.S.</span>
-      Tomatoes are my favorite fruit. Or vegetable. Botanists and the Supreme Court disagree, and I've chosen not to pick a side.
-    </span>
-  </p>
+<footer class="border-dash text-muted mx-auto flex max-w-[1120px] flex-wrap justify-end gap-3 border-t border-dashed px-8 pt-12 pb-16 text-[15px]">
   <span class="flex gap-5">
     <a href={links.github} target="_blank" rel="noopener noreferrer" class="text-tomato">GitHub</a>
     <a href={links.linkedin} target="_blank" rel="noopener noreferrer" class="text-tomato">LinkedIn</a>

@@ -14,19 +14,32 @@ import { links } from '../data/site';
 <div id="top" class="relative overflow-hidden">
   <Nav />
 
-  <!-- The drifting tomato. Three layers: position, mouse drift (set by the script), idle float (CSS). -->
+  <!--
+    The drifting tomato. Layers: position, mouse drift (set by the script), idle float (CSS).
+    Easter egg (laptops only): hovering the tomato brightens it and shows a handwritten note.
+  -->
   <div
-    class="pointer-events-none absolute -right-[22vw] -bottom-[4vw] w-[72vw] opacity-20 md:-right-40 md:-bottom-10 md:w-[680px] md:opacity-25"
+    class="group pointer-events-none absolute -right-[22vw] -bottom-[4vw] w-[72vw] md:-right-40 md:-bottom-10 md:w-[680px]"
     aria-hidden="true"
   >
     <div data-drift class="will-change-transform">
-      <div class="tomato-float">
-        <Tomato base="#E0533A" deep="#B8301E" filter="wc2" size={780} class="h-auto w-full blur-[1.5px]" />
+      <div class="tomato-float relative">
+        <div class="opacity-20 transition-opacity duration-500 md:opacity-25 md:group-hover:opacity-50">
+          <Tomato base="#E0533A" deep="#B8301E" filter="wc2" size={780} class="h-auto w-full blur-[1.5px]" />
+        </div>
+        <!-- invisible hover target over the tomato's body -->
+        <span class="pointer-events-auto absolute top-[24%] left-[18%] hidden h-[62%] w-[64%] rounded-full md:block"></span>
+        <span
+          class="font-hand text-tomato absolute top-[9%] left-[2%] hidden -rotate-6 text-xl opacity-0 transition-opacity duration-500 group-hover:opacity-100 md:block"
+        >
+          my favorite fruit. or vegetable?
+        </span>
       </div>
     </div>
   </div>
 
-  <header class="relative z-10 mx-auto max-w-[1216px] px-8 pt-24 pb-28 md:px-14 md:pt-36 md:pb-44">
+  <!-- pointer-events: the empty space in this box lets the mouse reach the tomato behind it -->
+  <header class="pointer-events-none relative z-10 mx-auto max-w-[1216px] px-8 pt-24 pb-28 md:px-14 md:pt-36 md:pb-44 [&>*]:pointer-events-auto">
     <p class="font-hand text-tomato mb-0 ml-1 origin-left -rotate-[4deg] text-2xl md:-mb-6 md:text-[40px]">hello, I'm</p>
     <h1 class="font-display text-[clamp(4.5rem,13vw,11rem)] leading-none font-light tracking-[-0.03em]">Grace Xu</h1>
     <p class="font-display mt-10 max-w-[640px] text-2xl leading-snug md:mt-14 md:ml-24 md:text-[32px]">
