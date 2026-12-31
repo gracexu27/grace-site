@@ -15,8 +15,8 @@ export type Variety = {
   drop: number; // how far it hangs below the vine, in px
 };
 
-// The tomatoes for the vine banner. The banner is switched off for now:
-// set `showVine` to true in src/components/Hero.astro to bring it back.
+// A lineup of tomato varieties (from the old vine banner). Not shown right now,
+// but handy for future tomato decorations.
 export const vineTomatoes: Variety[] = [
   { name: 'Heirloom', base: '#D8442E', deep: '#A92C1C', size: 118, rx: 42, ry: 34, filter: 'wc1', drop: 30 },
   { name: 'Cherry', base: '#E0533A', deep: '#B8301E', size: 64, rx: 34, ry: 34, filter: 'wc2', drop: 46 },
