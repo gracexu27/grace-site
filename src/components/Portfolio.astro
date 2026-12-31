@@ -2,6 +2,10 @@
 import Section from './Section.astro';
 import Tomato from './Tomato.astro';
 import { projects } from '../data/site';
+
+// With only one project, the card goes full width with the tomato beside the text.
+// Once there are more, they line up in a three-column grid.
+const single = projects.length === 1;
 ---
 
 <Section
@@ -10,16 +14,23 @@ import { projects } from '../data/site';
   subtitle="Every project gets its own tomato."
   tomato={{ base: '#8FA84A', deep: '#5F7D2E', filter: 'wc3', stripes: true }}
 >
-  <div class="grid gap-5 md:grid-cols-3">
+  <div class:list={['grid gap-5', !single && 'md:grid-cols-3']}>
     {projects.map((p) => (
       <a
         href={p.href}
-        class="project bg-card border-line text-ink flex flex-col gap-2.5 rounded-[18px] border p-7 no-underline transition-shadow hover:shadow-lg"
+        target="_blank"
+        rel="noopener noreferrer"
+        class:list={[
+          'project bg-card border-line text-ink flex flex-col gap-2.5 rounded-[18px] border p-7 no-underline transition-shadow hover:shadow-lg',
+          single && 'md:flex-row md:items-center md:gap-8',
+        ]}
       >
-        <Tomato base={p.tomato.base} deep={p.tomato.deep} filter={p.tomato.filter} size={96} class="project-tomato" />
-        <h3 class="font-display text-2xl font-semibold">{p.title}</h3>
-        <p class="text-base">{p.pitch}</p>
-        <p class="text-muted text-sm">{p.stack}</p>
+        <Tomato base={p.tomato.base} deep={p.tomato.deep} filter={p.tomato.filter} size={single ? 120 : 96} class="project-tomato shrink-0" />
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-display text-2xl font-semibold">{p.title}</h3>
+          <p class="max-w-[680px] text-base">{p.pitch}</p>
+          <p class="text-muted text-sm">{p.stack} · <span class="text-tomato font-medium">View on GitHub →</span></p>
+        </div>
       </a>
     ))}
   </div>

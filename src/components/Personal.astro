@@ -5,11 +5,23 @@ import { personal } from '../data/site';
 
 <Section id="personal" title="Personal" tomato={{ base: '#F2C94C', deep: '#E3A52B', filter: 'wc1' }}>
   <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-    {personal.map((item) => (
-      <div class="flex flex-col gap-1.5 rounded-[18px] p-6" style={`background: ${item.tint}`}>
-        <span class="font-display text-[22px] font-semibold">{item.title}</span>
-        <span class="text-[15px]">{item.detail}</span>
-      </div>
-    ))}
+    {personal.map((item) => {
+      // Split the text around {link} so a few words can be a link.
+      const [before, after] = item.link ? item.detail.split('{link}') : [item.detail, ''];
+      return (
+        <div class="flex flex-col gap-1.5 rounded-[18px] p-6" style={`background: ${item.tint}`}>
+          <span class="font-display text-[22px] font-semibold">{item.title}</span>
+          <span class="text-[15px]">
+            {before}
+            {item.link && (
+              <a href={item.link.href} target="_blank" rel="noopener noreferrer" class="text-tomato underline">
+                {item.link.text}
+              </a>
+            )}
+            {after}
+          </span>
+        </div>
+      );
+    })}
   </div>
 </Section>

@@ -1,6 +1,6 @@
 /*
   All of the site's content lives here, so you can update text without
-  touching layout code. Replace everything in [BRACKETS] with your own details.
+  touching layout code.
 */
 
 export type Variety = {
@@ -15,7 +15,8 @@ export type Variety = {
   drop: number; // how far it hangs below the vine, in px
 };
 
-// The tomatoes hanging from the vine at the top of the page.
+// The tomatoes for the vine banner. The banner is switched off for now:
+// set `showVine` to true in src/components/Hero.astro to bring it back.
 export const vineTomatoes: Variety[] = [
   { name: 'Heirloom', base: '#D8442E', deep: '#A92C1C', size: 118, rx: 42, ry: 34, filter: 'wc1', drop: 30 },
   { name: 'Cherry', base: '#E0533A', deep: '#B8301E', size: 64, rx: 34, ry: 34, filter: 'wc2', drop: 46 },
@@ -27,71 +28,93 @@ export const vineTomatoes: Variety[] = [
 ];
 
 export const links = {
-  github: 'https://github.com/[YOUR-USERNAME]',
-  linkedin: 'https://www.linkedin.com/in/[YOUR-HANDLE]',
-  email: '[YOUR EMAIL]',
+  github: 'https://github.com/gracexu27',
+  linkedin: 'https://www.linkedin.com/in/gracex7/',
 };
 
+// Newest first.
 export const experience = [
   {
-    name: 'Bioinformatics Lab',
-    dimension: 'Biological',
-    role: '[YOUR ROLE]',
-    dates: '[DATES]',
-    summary: '[One line on what you did, naming a tool or method.]',
+    name: 'Johns Hopkins Sports Analytics Research Group',
+    area: 'Sports analytics',
+    role: 'Data Analytics Undergraduate Research Assistant',
+    dates: 'Aug 2026 – Present',
+    summary:
+      'Built an LLM pipeline that turns NHL broadcast commentary into structured, quote-backed data on 3,000+ shots, plus a dashboard for exploring an expected-goals model.',
   },
   {
-    name: "Dr. Genevieve Stein-O'Brien's Lab",
-    dimension: '[DIMENSION]',
-    role: '[YOUR ROLE]',
-    dates: '[DATES]',
-    summary: '[One line on what you did, naming a tool or method.]',
+    name: "Stein-O'Brien Lab, Johns Hopkins Medicine",
+    area: 'Computational biology',
+    role: 'Undergraduate Research Assistant',
+    dates: 'Jan 2026 – Aug 2026',
+    summary:
+      'Built Docker and Nextflow pipelines to benchmark 14+ dimensionality-reduction and transfer-learning methods on realistic, noisy data.',
   },
   {
-    name: 'Sports Analytics Research Group',
-    dimension: 'Performance',
-    role: '[YOUR ROLE]',
-    dates: '[DATES]',
-    summary: '[One line on what you did, naming a tool or method.]',
+    name: 'OSU Bioinformatics and Mathematical Biosciences Lab',
+    area: 'Bioinformatics',
+    role: 'Research Intern',
+    dates: 'Jun 2023 – Aug 2025',
+    summary:
+      'Integrated 15+ datasets into a single-cell atlas in R and designed a metabolomics pipeline to study microglia after spinal cord injury.',
   },
 ];
 
 export const projects = [
   {
-    title: 'This website',
-    pitch: 'My corner of the internet, painted tomato by tomato.',
-    stack: 'Astro · Tailwind · SVG filters',
-    href: '#',
+    title: 'xG augmented by commentary',
+    pitch:
+      'Can what broadcasters say make expected goals (xG) smarter? This links NHL commentary to 3,000+ shots, tags details like screens and cross-ice passes, and adjusts the xG model. It cut held-out log loss by 5% compared with MoneyPuck, a public benchmark.',
+    stack: 'Python · TypeScript · PostgreSQL · LLMs',
+    href: 'https://github.com/chjenniferhede/xG-augmented-by-commentary',
     tomato: { base: '#E0533A', deep: '#B8301E', filter: 'wc2' as const },
-  },
-  {
-    title: '[PROJECT 2]',
-    pitch: '[One-line pitch]',
-    stack: '[Stack]',
-    href: '#',
-    tomato: { base: '#F09A3E', deep: '#D9682A', filter: 'wc1' as const },
-  },
-  {
-    title: '[PROJECT 3]',
-    pitch: '[One-line pitch]',
-    stack: '[Stack]',
-    href: '#',
-    tomato: { base: '#8C3B3B', deep: '#5A2230', filter: 'wc3' as const },
   },
 ];
 
 export const community = [
-  { name: 'The Be W.I.S.E. Initiative', role: '[YOUR ROLE]' },
-  { name: 'HopHacks', role: '[YOUR ROLE]' },
-  { name: 'Women in Computer Science', role: '[YOUR ROLE]' },
-  { name: 'Data Science Club', role: '[YOUR ROLE]' },
+  { name: 'HopHacks', role: 'Co-Director' },
+  { name: 'The Be W.I.S.E. Initiative', role: 'Chief Operations Officer' },
+  { name: 'Women in Computer Science', role: 'Events Lead' },
+  { name: 'Data Science Club', role: 'Head of Finance' },
+  { name: 'Center for Diversity & Inclusion', role: 'Student Engagement Intern' },
 ];
 
-export const personal = [
-  { title: 'Barista', detail: 'Two summers at Tous Les Jours. Go-to drink: [DRINK].', tint: '#F6E6D3' },
-  { title: 'Seoul', detail: 'Studied abroad through NSLI-Y. Favorite spot: [PLACE].', tint: '#F3DCD3' },
-  { title: 'Modern dance', detail: '[A piece or style you love].', tint: '#E1E8D3' },
-  { title: 'Crochet', detail: 'On my hook right now: [PROJECT].', tint: '#F5EBC8' },
+/*
+  Personal tiles. To link a few words inside a tile, add `link` and put
+  {link} in `detail` where the link should go.
+*/
+export type PersonalItem = {
+  title: string;
+  detail: string;
+  link?: { text: string; href: string };
+  tint: string;
+};
+
+export const personal: PersonalItem[] = [
+  {
+    title: 'Barista',
+    detail:
+      'I spent two summers as a barista! I love exploring new recipes and curating niche dishes for friends and family to try.',
+    tint: '#F6E6D3',
+  },
+  {
+    title: 'Seoul',
+    detail:
+      'I studied abroad through {link} the summer before my senior year of high school, learning the language and culture and gaining a new, global perspective on life.',
+    link: { text: 'NSLI-Y', href: 'https://www.nsliforyouth.org/' },
+    tint: '#F3DCD3',
+  },
+  {
+    title: 'Modern dance',
+    detail:
+      "I grew up dancing, and modern has always been my favorite. It's grounding and frees my mind. I take classes with the JHU Modern Dance Company when I can.",
+    tint: '#E1E8D3',
+  },
+  {
+    title: 'Crochet',
+    detail: 'Current project: a tomato garland!',
+    tint: '#F5EBC8',
+  },
 ];
 
 // Newest first. Add a line every time you ship something.

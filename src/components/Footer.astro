@@ -4,5 +4,8 @@ import { links } from '../data/site';
 
 <footer class="border-dash text-muted mx-auto flex max-w-[1120px] flex-wrap justify-between gap-3 border-t border-dashed px-8 pt-12 pb-16 text-[15px]">
   <span>Painted and built by Grace Xu</span>
-  <a href={`mailto:${links.email}`} class="text-tomato">{links.email}</a>
+  <span class="flex gap-5">
+    <a href={links.github} target="_blank" rel="noopener noreferrer" class="text-tomato">GitHub</a>
+    <a href={links.linkedin} target="_blank" rel="noopener noreferrer" class="text-tomato">LinkedIn</a>
+  </span>
 </footer>

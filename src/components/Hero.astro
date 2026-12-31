@@ -2,55 +2,74 @@
 /*
   Hero
   ----
-  The painted vine with tomatoes hanging off it, then the headline.
-  Want a different lineup? Edit `vineTomatoes` in src/data/site.ts.
+  The headline and links at the top of the page.
+
+  The painted vine of tomatoes is switched off for now.
+  Set `showVine` to true to bring it back (lineup: `vineTomatoes` in src/data/site.ts).
 */
 import Tomato from './Tomato.astro';
 import { vineTomatoes, links } from '../data/site';
+
+const showVine = false;
 ---
 
-<header id="top" class="mx-auto max-w-[1120px] px-8 pt-6 pb-18">
-  <!-- The vine: one wavy path, run through a watercolor filter so it looks painted -->
-  <div class="relative mb-10 h-[230px]">
-    <svg
-      viewBox="0 0 1120 80"
-      preserveAspectRatio="none"
-      class="absolute inset-x-0 top-0 h-20 w-full"
-      aria-hidden="true"
-    >
-      <path
-        d="M0 40 C120 0 220 80 340 38 S560 0 680 42 S900 80 1120 30"
-        fill="none"
-        stroke="#5E7B45"
-        stroke-width="3"
-        stroke-linecap="round"
-        opacity="0.75"
-        filter="url(#wc3)"
-      />
-    </svg>
+<header id="top" class="mx-auto max-w-[1120px] px-8 pt-16 pb-18 md:pt-24">
+  {showVine && (
+    <div class="relative mb-10 h-[230px]">
+      <!-- The vine: one wavy path, run through a watercolor filter so it looks painted -->
+      <svg
+        viewBox="0 0 1120 80"
+        preserveAspectRatio="none"
+        class="absolute inset-x-0 top-0 h-20 w-full"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 40 C120 0 220 80 340 38 S560 0 680 42 S900 80 1120 30"
+          fill="none"
+          stroke="#5E7B45"
+          stroke-width="3"
+          stroke-linecap="round"
+          opacity="0.75"
+          filter="url(#wc3)"
+        />
+      </svg>
 
-    <!-- The tomatoes. On phones only the first four show, so they still fit. -->
-    <ul class="absolute inset-0 flex list-none items-start justify-around p-0 pt-[18px]">
-      {vineTomatoes.map((t, i) => (
-        <li
-          class:list={['tomato-hang flex flex-col items-center gap-1.5', i >= 4 && 'max-md:hidden']}
-          style={`margin-top: ${t.drop}px; animation-delay: ${i * 0.4}s`}
-        >
-          <Tomato base={t.base} deep={t.deep} size={t.size} rx={t.rx} ry={t.ry} filter={t.filter} stripes={t.stripes} />
-          <span class="text-muted text-xs tracking-wider uppercase">{t.name}</span>
-        </li>
-      ))}
-    </ul>
-  </div>
+      <!-- The tomatoes. On phones only the first four show, so they still fit. -->
+      <ul class="absolute inset-0 flex list-none items-start justify-around p-0 pt-[18px]">
+        {vineTomatoes.map((t, i) => (
+          <li
+            class:list={['tomato-hang flex flex-col items-center gap-1.5', i >= 4 && 'max-md:hidden']}
+            style={`margin-top: ${t.drop}px; animation-delay: ${i * 0.4}s`}
+          >
+            <Tomato base={t.base} deep={t.deep} size={t.size} rx={t.rx} ry={t.ry} filter={t.filter} stripes={t.stripes} />
+            <span class="text-muted text-xs tracking-wider uppercase">{t.name}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
 
-  <p class="text-leaf mb-2 text-[15px] font-semibold tracking-widest uppercase">CS + Cognitive Science · Johns Hopkins</p>
   <h1 class="font-display max-w-[820px] text-5xl leading-[1.05] font-normal md:text-[76px]">
     Hi! I'm Grace. I'm curious about <em class="text-tomato">people</em>, and I build things around them.
   </h1>
 
   <div class="mt-9 flex flex-wrap items-center gap-3 text-[15px] font-medium">
-    <a href={links.github} class="bg-ink text-paper rounded-full px-5.5 py-3 no-underline hover:opacity-90">GitHub</a>
-    <a href={links.linkedin} class="border-ink text-ink hover:bg-ink hover:text-paper rounded-full border-[1.5px] px-5.5 py-3 no-underline">LinkedIn</a>
+    <a
+      href={links.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="bg-ink text-paper rounded-full px-5.5 py-3 no-underline hover:opacity-90"
+    >
+      GitHub
+    </a>
+    <a
+      href={links.linkedin}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="border-ink text-ink hover:bg-ink hover:text-paper rounded-full border-[1.5px] px-5.5 py-3 no-underline"
+    >
+      LinkedIn
+    </a>
     <a href="#portfolio" class="text-tomato px-5.5 py-3 font-semibold">See my projects →</a>
   </div>
 </header>
