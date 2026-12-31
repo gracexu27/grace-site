@@ -13,7 +13,13 @@ import { community } from '../data/site';
   <ul class="m-0 list-none p-0">
     {community.map((org) => (
       <li class="border-line flex flex-wrap justify-between gap-2 border-b py-5">
-        <span class="font-display text-[22px]">{org.name}</span>
+        {org.href ? (
+          <a href={org.href} target="_blank" rel="noopener noreferrer" class="font-display text-ink hover:text-tomato text-[22px] underline decoration-dash decoration-1 underline-offset-[6px] hover:decoration-current">
+            {org.name} <span class="text-muted text-base" aria-hidden="true">↗</span>
+          </a>
+        ) : (
+          <span class="font-display text-[22px]">{org.name}</span>
+        )}
         <span class="text-muted text-[15px]">{org.role}</span>
       </li>
     ))}

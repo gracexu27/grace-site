@@ -71,9 +71,10 @@ export const projects = [
   },
 ];
 
-export const community = [
-  { name: 'HopHacks', role: 'Co-Director' },
-  { name: 'The Be W.I.S.E. Initiative', role: 'Chief Operations Officer' },
+// Add `href` to any group to turn its name into a link.
+export const community: { name: string; role: string; href?: string }[] = [
+  { name: 'HopHacks', role: 'Co-Director', href: 'https://hophacks.com/' },
+  { name: 'The Be W.I.S.E. Initiative', role: 'Chief Operations Officer', href: 'https://www.thebewiseinitiative.com/' },
   { name: 'Women in Computer Science', role: 'Events Lead' },
   { name: 'Data Science Club', role: 'Head of Finance' },
   { name: 'Center for Diversity & Inclusion', role: 'Student Engagement Intern' },
