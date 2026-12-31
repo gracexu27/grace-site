@@ -7,6 +7,9 @@
 
   layout="stack": heading on top, content below (Experience, Portfolio...)
   layout="split": heading on the left, content on the right (About, Community...)
+
+  Anything passed with slot="side" goes under the heading in the left column
+  (the About photo uses this).
 */
 import Tomato from './Tomato.astro';
 
@@ -29,6 +32,7 @@ const { id, title, subtitle, layout = 'stack', tomato } = Astro.props;
         {title}
       </h2>
       {subtitle && <p class="text-muted mt-3">{subtitle}</p>}
+      <slot name="side" />
     </div>
     <div class={layout === 'split' ? 'min-w-0 flex-1' : 'mt-8'}>
       <slot />
