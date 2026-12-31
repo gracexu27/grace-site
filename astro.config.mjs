@@ -4,8 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  // When you buy a domain, put it here (helps with link previews and SEO).
-  // site: 'https://gracexu.com',
+  // Your domain (helps with link previews and search engines).
+  site: 'https://gracexu.dev',
   vite: {
     plugins: [tailwindcss()],
   },
